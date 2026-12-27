@@ -9,8 +9,8 @@ Timer Pomodoro statis yang berjalan sepenuhnya di browser. Tanpa framework, tanp
 ## Fitur
 
 - Siklus **Fokus → Istirahat singkat → Istirahat panjang** (bawaan 25 / 5 / 15 menit, istirahat panjang tiap 4 ronde).
-- Cincin progres yang menyusut tanpa angka yang menegangkan, dengan palet warna berbeda per fase.
-- Penunjuk ronde, tombol **Mulai/Jeda**, **Ulangi**, dan **Lewati** (ronde fokus yang dilewati tidak dihitung).
+- Jam besar bergaya editorial dengan penggaris waktu di bawahnya yang menyusut mengikuti sisa waktu.
+- Penunjuk ronde, kolom sesi sekarang, tombol **Mulai/Jeda**, **Ulangi**, dan **Lewati** (ronde fokus yang dilewati tidak dihitung).
 - Pengaturan durasi fokus, istirahat singkat, istirahat panjang, jumlah ronde per siklus, mulai otomatis, dan bunyi bel.
 - Statistik **hari ini** (jumlah pomodoro & menit fokus) dan grafik batang **7 hari terakhir**; riwayat tersimpan di `localStorage`.
 - Tema terang/gelap dengan preferensi awal mengikuti sistem.
@@ -27,6 +27,7 @@ pomodoro/
 ├── timer.js         logika murni (tanpa DOM), dipakai browser & Node
 ├── app.js           perekat DOM, timer, audio, localStorage
 ├── favicon.svg
+├── fonts/Archivo-OFL.txt  lisensi Archivo (teksnya di-inline ke styles.css)
 ├── .nojekyll        agar GitHub Pages menyajikan berkas apa adanya
 └── tests/
     └── timer.test.js  tes logika murni (node --test)

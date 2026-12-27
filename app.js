@@ -17,8 +17,6 @@
   const MAX_HISTORY = 800;
   const BASE_TITLE = 'Pomodoro — Timer Fokus dan Istirahat';
   const LABELS = { focus: 'Fokus', short: 'Istirahat singkat', long: 'Istirahat panjang' };
-  const RING_RADIUS = 146;
-  const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
   const TICK_MS = 200;
 
   const $ = function (id) {
@@ -131,8 +129,7 @@
   function renderRing() {
     const progress = state.totalSec > 0 ? state.remainingMs / (state.totalSec * 1000) : 0;
     const clamped = Math.min(1, Math.max(0, progress));
-    ringProgress.style.strokeDasharray = RING_CIRCUMFERENCE + ' ' + RING_CIRCUMFERENCE;
-    ringProgress.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - clamped));
+    ringProgress.style.width = (clamped * 100).toFixed(2) + '%';
   }
 
   function renderCycle() {
@@ -492,7 +489,7 @@
     themeBtn.setAttribute('aria-label', dark ? 'Ganti ke tema terang' : 'Ganti ke tema gelap');
     themeBtn.title = dark ? 'Tema terang' : 'Tema gelap';
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', dark ? '#17140f' : '#f7f2ea');
+    if (meta) meta.setAttribute('content', dark ? '#121514' : '#ececea');
   }
 
   /* ---------- dialog pengaturan ---------- */
@@ -695,7 +692,6 @@
 
   /* ---------- mulai ---------- */
 
-  ringProgress.style.strokeDasharray = RING_CIRCUMFERENCE + ' ' + RING_CIRCUMFERENCE;
   applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
   renderAll();
 })();

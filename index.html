@@ -6,7 +6,7 @@
   <title>Pomodoro — Timer Fokus dan Istirahat</title>
   <meta name="description" content="Timer Pomodoro sederhana yang berjalan di browser: fokus 25 menit, istirahat singkat 5 menit, dan istirahat panjang 15 menit setelah empat ronde. Tanpa akun, tanpa iklan; pengaturan dan riwayat tersimpan di perangkatmu.">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f7f2ea">
+  <meta name="theme-color" content="#ececea">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Pomodoro — Timer Fokus dan Istirahat">
   <meta property="og:description" content="Fokus 25 menit, istirahat singkat, lalu istirahat panjang setelah empat ronde. Timer Pomodoro tenang yang berjalan sepenuhnya di browsermu.">
@@ -33,26 +33,28 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="./" aria-label="Pomodoro — muat ulang halaman">
-        <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" focusable="false">
-          <circle cx="16" cy="19.5" r="10.5" fill="currentColor"/>
-          <path class="leaf" d="M16 6.6l1.9 3.5 4-1.1-2.4 3.4 3 2.7-4.1.4.3 4.1-2.7-3-2.7 3 .3-4.1-4.1-.4 3-2.7-2.4-3.4 4 1.1z"/>
+        <svg class="brand-mark" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+          <rect x="0" y="0" width="6.4" height="6.4" fill="currentColor"/>
+          <rect x="9.6" y="0" width="6.4" height="6.4" fill="currentColor"/>
+          <rect x="0" y="9.6" width="6.4" height="6.4" fill="currentColor"/>
+          <rect class="brand-last" x="9.6" y="9.6" width="6.4" height="6.4"/>
         </svg>
         <span>Pomodoro</span>
       </a>
 
       <div class="topbar-actions">
         <button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti ke tema gelap" title="Ganti tema">
-          <svg class="icon icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
             <circle cx="12" cy="12" r="4"/>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
           </svg>
-          <svg class="icon icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
           </svg>
         </button>
         <button class="icon-btn" id="settingsBtn" type="button" aria-haspopup="dialog" aria-label="Buka pengaturan" title="Pengaturan">
-          <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-            <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>
+          <svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+            <path d="M4 20v-6M4 10V4M12 20v-8M12 8V4M20 20v-4M20 12V4M1.5 14h5M9.5 8h5M17.5 16h5"/>
           </svg>
         </button>
       </div>
@@ -60,7 +62,7 @@
   </header>
 
   <main id="utama" class="layout">
-    <section class="timer-card" aria-label="Timer Pomodoro">
+    <section class="stage" aria-label="Timer Pomodoro">
       <div class="modes" role="tablist" aria-label="Jenis sesi">
         <button class="mode-tab" id="tab-focus" type="button" role="tab" aria-selected="true" aria-controls="timerPanel" data-mode="focus">Fokus</button>
         <button class="mode-tab" id="tab-short" type="button" role="tab" aria-selected="false" aria-controls="timerPanel" data-mode="short" tabindex="-1">Istirahat singkat</button>
@@ -69,23 +71,15 @@
 
       <div id="timerPanel" class="timer-panel" role="tabpanel" aria-labelledby="tab-focus">
         <div class="dial">
-          <svg class="dial-ring" viewBox="0 0 320 320" aria-hidden="true" focusable="false">
-            <circle class="ring-track" cx="160" cy="160" r="146"/>
-            <circle class="ring-progress" id="ringProgress" cx="160" cy="160" r="146"/>
-          </svg>
-          <div class="dial-face">
-            <div class="time" id="timeDisplay" role="timer" aria-label="Sisa waktu">25:00</div>
-            <p class="mode-name" id="modeName">Fokus</p>
+          <div class="time" id="timeDisplay" role="timer" aria-label="Sisa waktu">25:00</div>
+          <div class="ruler" aria-hidden="true">
+            <span class="ruler-fill" id="ringProgress"></span>
           </div>
-        </div>
-
-        <div class="cycle">
-          <div class="pips" id="pips" role="img" aria-label="0 dari 4 ronde selesai"></div>
-          <p class="cycle-label" id="cycleLabel">Ronde 1 dari 4</p>
+          <p class="caption" id="caption">Fokus 25 menit. Tekan Mulai saat siap.</p>
         </div>
 
         <div class="controls">
-          <button type="button" class="btn btn-ghost" id="resetBtn" aria-label="Ulangi ronde ini" aria-keyshortcuts="R" title="Ulangi (R)">
+          <button type="button" class="btn btn-secondary" id="resetBtn" aria-label="Ulangi ronde ini" aria-keyshortcuts="R" title="Ulangi (R)">
             <svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
               <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
               <path d="M3 3v5h5"/>
@@ -97,12 +91,12 @@
               <path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/>
             </svg>
             <svg class="icon icon-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-              <rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/>
-              <rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/>
+              <rect x="6" y="5" width="4" height="14" fill="currentColor" stroke="none"/>
+              <rect x="14" y="5" width="4" height="14" fill="currentColor" stroke="none"/>
             </svg>
             <span id="primaryLabel">Mulai</span>
           </button>
-          <button type="button" class="btn btn-ghost" id="skipBtn" aria-label="Lewati fase ini" aria-keyshortcuts="S" title="Lewati (S)">
+          <button type="button" class="btn btn-secondary" id="skipBtn" aria-label="Lewati fase ini" aria-keyshortcuts="S" title="Lewati (S)">
             <span>Lewati</span>
             <svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
               <path d="M5 4l10 8-10 8z" fill="currentColor" stroke="none"/>
@@ -110,9 +104,22 @@
             </svg>
           </button>
         </div>
-
-        <p class="caption" id="caption">Kerjakan satu hal saja sampai bel berbunyi.</p>
       </div>
+
+      <aside class="session" aria-label="Sesi sekarang dan pintasan">
+        <p class="session-label">Sesi sekarang</p>
+        <p class="mode-name" id="modeName">Fokus</p>
+        <div class="cycle">
+          <div class="pips" id="pips" role="img" aria-label="0 dari 4 ronde selesai"></div>
+          <p class="cycle-label" id="cycleLabel">Ronde 1 dari 4</p>
+        </div>
+
+        <ul class="keys" aria-label="Pintasan papan tombol">
+          <li><kbd>Spasi</kbd><span>mulai atau jeda</span></li>
+          <li><kbd>R</kbd><span>ulangi ronde</span></li>
+          <li><kbd>S</kbd><span>lewati fase</span></li>
+        </ul>
+      </aside>
     </section>
 
     <section class="stats" aria-labelledby="todayTitle">
@@ -133,32 +140,24 @@
       </div>
 
       <div class="week">
-        <p class="week-title">7 hari terakhir <span>menit fokus</span></p>
+        <p class="week-title">Menit fokus, tujuh hari terakhir</p>
         <ol class="week-bars" id="weekBars" aria-label="Menit fokus tujuh hari terakhir"></ol>
       </div>
     </section>
 
     <details class="about">
       <summary>Apa itu Pomodoro?</summary>
-      <p>Metode Pomodoro memecah waktu kerja menjadi blok fokus pendek yang diikuti istirahat. Setelah beberapa ronde fokus, ambil istirahat yang lebih panjang, lalu ulangi. Ritmenya membantu menjaga perhatian tetap segar tanpa harus mengandalkan tekad sepanjang hari.</p>
-      <p>Di sini bawaannya adalah 25 menit fokus, 5 menit istirahat singkat, dan 15 menit istirahat panjang setiap empat ronde. Kamu bisa mengubah semuanya lewat tombol pengaturan di pojok kanan atas. Semua berjalan di browsermu: tidak ada akun, tidak ada iklan, dan catatan sesi hanya tersimpan di perangkat ini.</p>
+      <p>Metode Pomodoro memecah waktu kerja menjadi blok fokus pendek yang diikuti istirahat. Setelah beberapa ronde fokus, ambil istirahat yang lebih panjang, lalu ulangi dari awal. Ritmenya membantu menjaga perhatian tetap segar tanpa mengandalkan tekad sepanjang hari.</p>
+      <p>Bawaannya 25 menit fokus, 5 menit istirahat singkat, dan 15 menit istirahat panjang setiap empat ronde. Semua angka bisa diubah lewat tombol pengaturan di kanan atas; pilihanmu tersimpan di peramban ini.</p>
     </details>
-
-    <p class="shortcuts">
-      <kbd>Spasi</kbd> mulai / jeda <span aria-hidden="true">·</span> <kbd>R</kbd> ulangi <span aria-hidden="true">·</span> <kbd>S</kbd> lewati
-    </p>
   </main>
-
-  <footer class="footer">
-    <p>Timer Pomodoro sederhana. Tanpa akun, tanpa iklan, tanpa pelacak.</p>
-  </footer>
 
   <dialog id="settingsDialog" class="settings" aria-labelledby="settingsTitle">
     <form id="settingsForm" novalidate>
       <header class="settings-head">
         <h2 id="settingsTitle">Pengaturan</h2>
         <button type="button" class="icon-btn" id="settingsCloseBtn" aria-label="Tutup pengaturan">
-          <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+          <svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
             <path d="M18 6L6 18M6 6l12 12"/>
           </svg>
         </button>
