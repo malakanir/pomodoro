@@ -2,6 +2,8 @@
 
 Timer Pomodoro statis yang berjalan sepenuhnya di browser. Tanpa framework, tanpa build step, tanpa dependensi, tanpa akun.
 
+**Situs live:** https://malakanir.github.io/pomodoro/
+
 **Demo lokal:** buka `index.html` di browser, atau jalankan server statis apa pun di folder ini.
 
 ## Fitur
