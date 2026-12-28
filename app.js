@@ -12,10 +12,8 @@
   }
 
   const KEY_SETTINGS = 'pomodoro.settings.v1';
-  const KEY_HISTORY = 'pomodoro.history.v1';
   const KEY_THEME = 'pomodoro.theme';
-  const MAX_HISTORY = 800;
-  const BASE_TITLE = 'Pomodoro — Timer Fokus dan Istirahat';
+  const BASE_TITLE = 'Pomodoro: Timer Fokus dan Istirahat';
   const LABELS = { focus: 'Fokus', short: 'Istirahat singkat', long: 'Istirahat panjang' };
   const TICK_MS = 200;
 
@@ -26,7 +24,6 @@
   const root = document.documentElement;
   const timeDisplay = $('timeDisplay');
   const modeName = $('modeName');
-  const dial = document.querySelector('.dial');
   const ringProgress = $('ringProgress');
   const pips = $('pips');
   const cycleLabel = $('cycleLabel');
@@ -52,11 +49,6 @@
   const autoBreaksInput = $('autoBreaksInput');
   const autoFocusInput = $('autoFocusInput');
   const soundInput = $('soundInput');
-
-  const todayCount = $('todayCount');
-  const todayMinutes = $('todayMinutes');
-  const todaySummary = $('todaySummary');
-  const weekBars = $('weekBars');
 
   const FIELDS = [
     { key: 'focusMin', input: focusInput, label: 'Fokus', unit: 'menit' },
@@ -88,7 +80,6 @@
   /* ---------- state ---------- */
 
   let settings = Core.normalizeSettings(readJSON(KEY_SETTINGS, null));
-  let history = Core.sanitizeHistory(readJSON(KEY_HISTORY, []));
 
   const state = {
     mode: 'focus',
@@ -194,54 +185,9 @@
     if (document.title !== title) document.title = title;
   }
 
-  function renderStats() {
-    const now = new Date();
-    const today = Core.summarizeDay(history, Core.dateKey(now));
-    todayCount.textContent = String(today.count);
-    todayMinutes.textContent = String(today.minutes);
-    todaySummary.textContent =
-      today.count === 0
-        ? 'Belum ada sesi fokus hari ini.'
-        : today.count + ' sesi fokus · ' + today.minutes + ' menit';
-
-    const week = Core.lastNDays(history, 7, now);
-    const max = Math.max.apply(null, [1].concat(week.map(function (day) { return day.minutes; })));
-    const frag = document.createDocumentFragment();
-    week.forEach(function (day, index) {
-      const li = document.createElement('li');
-      li.className = 'week-day';
-      if (index === week.length - 1) li.classList.add('is-today');
-      if (day.minutes === 0) li.classList.add('is-empty');
-      li.title =
-        day.weekdayLong + ', ' + day.day + ': ' +
-        (day.minutes > 0 ? day.minutes + ' menit fokus dalam ' + day.count + ' sesi' : 'belum ada sesi');
-
-      const wrap = document.createElement('span');
-      wrap.className = 'week-bar-wrap';
-      const bar = document.createElement('span');
-      bar.className = 'week-bar';
-      bar.style.height = day.minutes > 0 ? Math.max(8, Math.round((day.minutes / max) * 100)) + '%' : '3px';
-      wrap.appendChild(bar);
-
-      const label = document.createElement('span');
-      label.className = 'week-label';
-      label.appendChild(document.createTextNode(day.weekday));
-      const strong = document.createElement('strong');
-      strong.textContent = day.minutes > 0 ? String(day.minutes) : '0';
-      label.appendChild(strong);
-
-      li.appendChild(wrap);
-      li.appendChild(label);
-      frag.appendChild(li);
-    });
-    weekBars.textContent = '';
-    weekBars.appendChild(frag);
-  }
-
   function renderAll() {
     root.dataset.mode = state.mode;
     root.dataset.status = state.status;
-    dial.classList.toggle('is-idle', state.status === 'idle');
     renderModes();
     renderClock();
     renderRing();
@@ -249,7 +195,6 @@
     renderControls();
     renderCaption();
     renderTitle();
-    renderStats();
   }
 
   /* ---------- pengumuman & suara ---------- */
@@ -407,22 +352,7 @@
     stopTicking();
     releaseWakeLock();
     const finished = state.mode;
-    const finishedSeconds = state.totalSec;
     const wasFocus = finished === 'focus';
-
-    if (wasFocus) {
-      const now = new Date();
-      history = Core.addSession(
-        history,
-        {
-          date: Core.dateKey(now),
-          minutes: Math.max(1, Math.round(finishedSeconds / 60)),
-          at: now.toISOString(),
-        },
-        MAX_HISTORY
-      );
-      writeJSON(KEY_HISTORY, history);
-    }
 
     const next = Core.completePhase(finished, state.cycleDone, settings);
     applyPhase(next.mode, next.cycleDone);
@@ -489,7 +419,7 @@
     themeBtn.setAttribute('aria-label', dark ? 'Ganti ke tema terang' : 'Ganti ke tema gelap');
     themeBtn.title = dark ? 'Tema terang' : 'Tema gelap';
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', dark ? '#121514' : '#ececea');
+    if (meta) meta.setAttribute('content', dark ? '#17130f' : '#f3ecdf');
   }
 
   /* ---------- dialog pengaturan ---------- */
@@ -567,8 +497,6 @@
     closeSettings();
     announce('Pengaturan disimpan.');
   }
-
-  /* ---------- statistik ---------- */
 
   /* ---------- event ---------- */
 
@@ -673,7 +601,6 @@
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'visible') {
       tick();
-      renderStats();
       if (state.status === 'running') requestWakeLock();
     }
   });
@@ -681,9 +608,6 @@
   window.addEventListener('storage', function (event) {
     if (event.key === KEY_SETTINGS) {
       applySettings(Core.normalizeSettings(readJSON(KEY_SETTINGS, null)));
-    } else if (event.key === KEY_HISTORY) {
-      history = Core.sanitizeHistory(readJSON(KEY_HISTORY, []));
-      renderStats();
     } else if (event.key === KEY_THEME) {
       const theme = event.newValue === 'dark' ? 'dark' : 'light';
       applyTheme(theme);

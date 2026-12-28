@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Pomodoro — Timer Fokus dan Istirahat</title>
-  <meta name="description" content="Timer Pomodoro sederhana yang berjalan di browser: fokus 25 menit, istirahat singkat 5 menit, dan istirahat panjang 15 menit setelah empat ronde. Tanpa akun, tanpa iklan; pengaturan dan riwayat tersimpan di perangkatmu.">
+  <title>Pomodoro: Timer Fokus dan Istirahat</title>
+  <meta name="description" content="Timer Pomodoro sederhana yang berjalan di browser: fokus 25 menit, istirahat singkat 5 menit, dan istirahat panjang 15 menit setelah empat ronde. Tanpa akun dan tanpa iklan; pengaturan serta riwayat tersimpan di perangkatmu.">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#ececea">
+  <meta name="theme-color" content="#f3ecdf">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Pomodoro — Timer Fokus dan Istirahat">
+  <meta property="og:title" content="Pomodoro: Timer Fokus dan Istirahat">
   <meta property="og:description" content="Fokus 25 menit, istirahat singkat, lalu istirahat panjang setelah empat ronde. Timer Pomodoro tenang yang berjalan sepenuhnya di browsermu.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script>
@@ -28,41 +28,39 @@
   <script src="app.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#utama">Lewati ke timer</a>
+  <a class="skip-link" href="#utama">Langsung ke timer</a>
 
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="./" aria-label="Pomodoro — muat ulang halaman">
-        <svg class="brand-mark" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
-          <rect x="0" y="0" width="6.4" height="6.4" fill="currentColor"/>
-          <rect x="9.6" y="0" width="6.4" height="6.4" fill="currentColor"/>
-          <rect x="0" y="9.6" width="6.4" height="6.4" fill="currentColor"/>
-          <rect class="brand-last" x="9.6" y="9.6" width="6.4" height="6.4"/>
-        </svg>
-        <span>Pomodoro</span>
-      </a>
+      <a class="brand" href="./" aria-label="Pomodoro, muat ulang halaman">Pomodoro<span class="brand-dot" aria-hidden="true">.</span></a>
 
       <div class="topbar-actions">
         <button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti ke tema gelap" title="Ganti tema">
-          <svg class="icon icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
             <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/>
           </svg>
-          <svg class="icon icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/>
           </svg>
         </button>
-        <button class="icon-btn" id="settingsBtn" type="button" aria-haspopup="dialog" aria-label="Buka pengaturan" title="Pengaturan">
+        <button class="btn-quiet" id="settingsBtn" type="button" aria-haspopup="dialog" aria-label="Buka pengaturan" title="Pengaturan">
           <svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-            <path d="M4 20v-6M4 10V4M12 20v-8M12 8V4M20 20v-4M20 12V4M1.5 14h5M9.5 8h5M17.5 16h5"/>
+            <path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h7M15 17h5"/>
+            <circle cx="15" cy="7" r="2"/>
+            <circle cx="9" cy="12" r="2"/>
+            <circle cx="13" cy="17" r="2"/>
           </svg>
+          <span class="btn-quiet-label">Pengaturan</span>
         </button>
       </div>
     </div>
   </header>
 
   <main id="utama" class="layout">
-    <section class="stage" aria-label="Timer Pomodoro">
+    <h1 class="sr-only">Pomodoro, timer fokus dan istirahat</h1>
+
+    <section class="studio" aria-label="Timer Pomodoro">
       <div class="modes" role="tablist" aria-label="Jenis sesi">
         <button class="mode-tab" id="tab-focus" type="button" role="tab" aria-selected="true" aria-controls="timerPanel" data-mode="focus">Fokus</button>
         <button class="mode-tab" id="tab-short" type="button" role="tab" aria-selected="false" aria-controls="timerPanel" data-mode="short" tabindex="-1">Istirahat singkat</button>
@@ -70,86 +68,64 @@
       </div>
 
       <div id="timerPanel" class="timer-panel" role="tabpanel" aria-labelledby="tab-focus">
-        <div class="dial">
-          <div class="time" id="timeDisplay" role="timer" aria-label="Sisa waktu">25:00</div>
-          <div class="ruler" aria-hidden="true">
-            <span class="ruler-fill" id="ringProgress"></span>
-          </div>
+        <span class="sr-only" id="modeName">Fokus</span>
+        <div class="time" id="timeDisplay" role="timer" aria-label="Sisa waktu">25:00</div>
+        <div class="ruler" aria-hidden="true">
+          <span class="ruler-fill" id="ringProgress"></span>
+        </div>
+
+        <div class="session-row">
           <p class="caption" id="caption">Fokus 25 menit. Tekan Mulai saat siap.</p>
+          <div class="cycle">
+            <div class="pips" id="pips" role="img" aria-label="0 dari 4 ronde selesai"></div>
+            <p class="cycle-label" id="cycleLabel">Ronde 1 dari 4</p>
+          </div>
         </div>
 
         <div class="controls">
-          <button type="button" class="btn btn-secondary" id="resetBtn" aria-label="Ulangi ronde ini" aria-keyshortcuts="R" title="Ulangi (R)">
-            <svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
-              <path d="M3 3v5h5"/>
-            </svg>
-            <span>Ulangi</span>
-          </button>
           <button type="button" class="btn btn-primary" id="primaryBtn" aria-keyshortcuts="Space" title="Mulai (Spasi)">
-            <svg class="icon icon-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-              <path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/>
+            <svg class="icon icon-play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+              <path d="M8 5.2v13.6L19 12z" fill="currentColor" stroke="none"/>
             </svg>
-            <svg class="icon icon-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-              <rect x="6" y="5" width="4" height="14" fill="currentColor" stroke="none"/>
-              <rect x="14" y="5" width="4" height="14" fill="currentColor" stroke="none"/>
+            <svg class="icon icon-pause" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+              <rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/>
+              <rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/>
             </svg>
             <span id="primaryLabel">Mulai</span>
           </button>
+          <button type="button" class="btn btn-secondary" id="resetBtn" aria-label="Ulangi ronde ini" aria-keyshortcuts="R" title="Ulangi (R)">
+            <svg class="icon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false">
+              <path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/>
+              <path d="M4 3.5V8h4.5"/>
+              <path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/>
+              <path d="M20 20.5V16h-4.5"/>
+            </svg>
+            <span>Ulangi</span>
+          </button>
           <button type="button" class="btn btn-secondary" id="skipBtn" aria-label="Lewati fase ini" aria-keyshortcuts="S" title="Lewati (S)">
             <span>Lewati</span>
-            <svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-              <path d="M5 4l10 8-10 8z" fill="currentColor" stroke="none"/>
-              <path d="M19 5v14"/>
+            <svg class="icon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false">
+              <path d="M5 5.5l9.5 6.5L5 18.5z" fill="currentColor" stroke="none"/>
+              <path d="M18.5 5.5v13"/>
             </svg>
           </button>
         </div>
       </div>
-
-      <aside class="session" aria-label="Sesi sekarang dan pintasan">
-        <p class="session-label">Sesi sekarang</p>
-        <p class="mode-name" id="modeName">Fokus</p>
-        <div class="cycle">
-          <div class="pips" id="pips" role="img" aria-label="0 dari 4 ronde selesai"></div>
-          <p class="cycle-label" id="cycleLabel">Ronde 1 dari 4</p>
-        </div>
-
-        <ul class="keys" aria-label="Pintasan papan tombol">
-          <li><kbd>Spasi</kbd><span>mulai atau jeda</span></li>
-          <li><kbd>R</kbd><span>ulangi ronde</span></li>
-          <li><kbd>S</kbd><span>lewati fase</span></li>
-        </ul>
-      </aside>
     </section>
 
-    <section class="stats" aria-labelledby="todayTitle">
-      <div class="stats-head">
-        <h2 id="todayTitle">Hari ini</h2>
-        <p class="stats-sum" id="todaySummary">Belum ada sesi fokus.</p>
-      </div>
+    <footer class="foot">
+      <details class="about">
+        <summary>Apa itu Pomodoro?</summary>
+        <p>Metode Pomodoro memecah waktu kerja menjadi blok fokus pendek yang diikuti istirahat. Setelah beberapa ronde fokus, ambil istirahat yang lebih panjang, lalu ulangi dari awal. Ritmenya membantu menjaga perhatian tetap segar tanpa mengandalkan tekad sepanjang hari.</p>
+        <p>Bawaannya 25 menit fokus, 5 menit istirahat singkat, dan 15 menit istirahat panjang setiap empat ronde. Semua angka bisa diubah lewat tombol Pengaturan di kanan atas; pilihanmu tersimpan di peramban ini.</p>
+      </details>
 
-      <div class="stats-grid">
-        <div class="stat">
-          <span class="stat-value" id="todayCount">0</span>
-          <span class="stat-label">pomodoro</span>
-        </div>
-        <div class="stat">
-          <span class="stat-value" id="todayMinutes">0</span>
-          <span class="stat-label">menit fokus</span>
-        </div>
-      </div>
-
-      <div class="week">
-        <p class="week-title">Menit fokus, tujuh hari terakhir</p>
-        <ol class="week-bars" id="weekBars" aria-label="Menit fokus tujuh hari terakhir"></ol>
-      </div>
-    </section>
-
-    <details class="about">
-      <summary>Apa itu Pomodoro?</summary>
-      <p>Metode Pomodoro memecah waktu kerja menjadi blok fokus pendek yang diikuti istirahat. Setelah beberapa ronde fokus, ambil istirahat yang lebih panjang, lalu ulangi dari awal. Ritmenya membantu menjaga perhatian tetap segar tanpa mengandalkan tekad sepanjang hari.</p>
-      <p>Bawaannya 25 menit fokus, 5 menit istirahat singkat, dan 15 menit istirahat panjang setiap empat ronde. Semua angka bisa diubah lewat tombol pengaturan di kanan atas; pilihanmu tersimpan di peramban ini.</p>
-    </details>
+      <p class="shortcuts" aria-label="Pintasan papan tombol">
+        <span><kbd>Spasi</kbd> mulai atau jeda</span>
+        <span><kbd>R</kbd> ulangi sesi</span>
+        <span><kbd>S</kbd> lewati sesi</span>
+      </p>
+    </footer>
   </main>
 
   <dialog id="settingsDialog" class="settings" aria-labelledby="settingsTitle">
@@ -157,78 +133,88 @@
       <header class="settings-head">
         <h2 id="settingsTitle">Pengaturan</h2>
         <button type="button" class="icon-btn" id="settingsCloseBtn" aria-label="Tutup pengaturan">
-          <svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-            <path d="M18 6L6 18M6 6l12 12"/>
+          <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <path d="M6 6l12 12M18 6L6 18"/>
           </svg>
         </button>
       </header>
 
-      <fieldset class="settings-group">
-        <legend>Durasi</legend>
-        <div class="field">
-          <label for="focusInput">Fokus</label>
-          <div class="stepper">
-            <button type="button" class="stepper-btn" data-step="-1" data-target="focusInput" aria-label="Kurangi durasi fokus" title="Kurangi">−</button>
-            <input id="focusInput" name="focusMin" type="number" inputmode="numeric" min="5" max="90" step="1" value="25">
-            <button type="button" class="stepper-btn" data-step="1" data-target="focusInput" aria-label="Tambah durasi fokus" title="Tambah">+</button>
-            <span class="unit">menit</span>
-          </div>
-        </div>
-        <div class="field">
-          <label for="shortInput">Istirahat singkat</label>
-          <div class="stepper">
-            <button type="button" class="stepper-btn" data-step="-1" data-target="shortInput" aria-label="Kurangi durasi istirahat singkat" title="Kurangi">−</button>
-            <input id="shortInput" name="shortMin" type="number" inputmode="numeric" min="1" max="30" step="1" value="5">
-            <button type="button" class="stepper-btn" data-step="1" data-target="shortInput" aria-label="Tambah durasi istirahat singkat" title="Tambah">+</button>
-            <span class="unit">menit</span>
-          </div>
-        </div>
-        <div class="field">
-          <label for="longInput">Istirahat panjang</label>
-          <div class="stepper">
-            <button type="button" class="stepper-btn" data-step="-1" data-target="longInput" aria-label="Kurangi durasi istirahat panjang" title="Kurangi">−</button>
-            <input id="longInput" name="longMin" type="number" inputmode="numeric" min="1" max="60" step="1" value="15">
-            <button type="button" class="stepper-btn" data-step="1" data-target="longInput" aria-label="Tambah durasi istirahat panjang" title="Tambah">+</button>
-            <span class="unit">menit</span>
-          </div>
-        </div>
-        <div class="field">
-          <label for="roundsInput">Ronde per siklus</label>
-          <div class="stepper">
-            <button type="button" class="stepper-btn" data-step="-1" data-target="roundsInput" aria-label="Kurangi jumlah ronde" title="Kurangi">−</button>
-            <input id="roundsInput" name="roundsBeforeLong" type="number" inputmode="numeric" min="2" max="8" step="1" value="4">
-            <button type="button" class="stepper-btn" data-step="1" data-target="roundsInput" aria-label="Tambah jumlah ronde" title="Tambah">+</button>
-            <span class="unit">ronde</span>
-          </div>
-        </div>
-      </fieldset>
+      <div class="settings-body">
+        <fieldset class="settings-group">
+          <legend>Durasi</legend>
+          <p class="group-hint">Durasi baru berlaku untuk sesi berikutnya.</p>
 
-      <fieldset class="settings-group">
-        <legend>Otomatis</legend>
-        <label class="toggle" for="autoBreaksInput">
-          <input type="checkbox" id="autoBreaksInput" name="autoStartBreaks">
-          <span class="switch" aria-hidden="true"></span>
-          <span>Mulai istirahat otomatis</span>
-        </label>
-        <label class="toggle" for="autoFocusInput">
-          <input type="checkbox" id="autoFocusInput" name="autoStartFocus">
-          <span class="switch" aria-hidden="true"></span>
-          <span>Mulai fokus otomatis setelah istirahat</span>
-        </label>
-        <label class="toggle" for="soundInput">
-          <input type="checkbox" id="soundInput" name="sound">
-          <span class="switch" aria-hidden="true"></span>
-          <span>Bunyi bel saat sesi selesai</span>
-        </label>
-      </fieldset>
+          <div class="field">
+            <label for="focusInput">Fokus</label>
+            <div class="stepper">
+              <button type="button" class="stepper-btn" data-step="-1" data-target="focusInput" aria-label="Kurangi durasi fokus">−</button>
+              <input id="focusInput" name="focusMin" type="number" inputmode="numeric" min="5" max="90" step="1" value="25" aria-describedby="settingsError">
+              <button type="button" class="stepper-btn" data-step="1" data-target="focusInput" aria-label="Tambah durasi fokus">+</button>
+              <span class="unit">menit</span>
+            </div>
+          </div>
 
-      <p class="form-error" id="settingsError" role="alert" hidden></p>
+          <div class="field">
+            <label for="shortInput">Istirahat singkat</label>
+            <div class="stepper">
+              <button type="button" class="stepper-btn" data-step="-1" data-target="shortInput" aria-label="Kurangi durasi istirahat singkat">−</button>
+              <input id="shortInput" name="shortMin" type="number" inputmode="numeric" min="1" max="30" step="1" value="5" aria-describedby="settingsError">
+              <button type="button" class="stepper-btn" data-step="1" data-target="shortInput" aria-label="Tambah durasi istirahat singkat">+</button>
+              <span class="unit">menit</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="longInput">Istirahat panjang</label>
+            <div class="stepper">
+              <button type="button" class="stepper-btn" data-step="-1" data-target="longInput" aria-label="Kurangi durasi istirahat panjang">−</button>
+              <input id="longInput" name="longMin" type="number" inputmode="numeric" min="1" max="60" step="1" value="15" aria-describedby="settingsError">
+              <button type="button" class="stepper-btn" data-step="1" data-target="longInput" aria-label="Tambah durasi istirahat panjang">+</button>
+              <span class="unit">menit</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="roundsInput">Ronde per siklus</label>
+            <div class="stepper">
+              <button type="button" class="stepper-btn" data-step="-1" data-target="roundsInput" aria-label="Kurangi jumlah ronde">−</button>
+              <input id="roundsInput" name="roundsBeforeLong" type="number" inputmode="numeric" min="2" max="8" step="1" value="4" aria-describedby="settingsError">
+              <button type="button" class="stepper-btn" data-step="1" data-target="roundsInput" aria-label="Tambah jumlah ronde">+</button>
+              <span class="unit">ronde</span>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="settings-group">
+          <legend>Otomatis</legend>
+
+          <label class="toggle" for="autoBreaksInput">
+            <input type="checkbox" id="autoBreaksInput" name="autoStartBreaks">
+            <span class="switch" aria-hidden="true"></span>
+            <span class="toggle-text">Mulai istirahat otomatis</span>
+          </label>
+
+          <label class="toggle" for="autoFocusInput">
+            <input type="checkbox" id="autoFocusInput" name="autoStartFocus">
+            <span class="switch" aria-hidden="true"></span>
+            <span class="toggle-text">Mulai fokus otomatis setelah istirahat</span>
+          </label>
+
+          <label class="toggle" for="soundInput">
+            <input type="checkbox" id="soundInput" name="sound">
+            <span class="switch" aria-hidden="true"></span>
+            <span class="toggle-text">Bunyi bel saat sesi selesai</span>
+          </label>
+        </fieldset>
+
+        <p class="form-error" id="settingsError" role="alert" hidden></p>
+      </div>
 
       <footer class="settings-foot">
-        <button type="button" class="btn btn-text" id="resetSettingsBtn">Kembalikan bawaan</button>
+        <button type="button" class="btn btn-text" id="resetSettingsBtn">Kembalikan ke bawaan</button>
         <div class="settings-actions">
-          <button type="button" class="btn btn-secondary btn-sm" id="cancelSettingsBtn">Batal</button>
-          <button type="submit" class="btn btn-primary btn-sm">Simpan</button>
+          <button type="button" class="btn btn-secondary" id="cancelSettingsBtn">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
         </div>
       </footer>
     </form>

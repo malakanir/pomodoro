@@ -28,6 +28,8 @@ jobs:
         run: |
           mkdir _site
           cp index.html styles.css app.js timer.js favicon.svg .nojekyll _site/
+          cp -R fonts _site/fonts
+          if [ -f CNAME ]; then cp CNAME _site/; fi
 
       - name: Konfigurasi Pages
         uses: actions/configure-pages@v5
