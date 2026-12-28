@@ -2,7 +2,7 @@
 
 Timer Pomodoro statis yang berjalan sepenuhnya di browser. Tanpa framework, tanpa build step, tanpa dependensi, tanpa akun.
 
-**Situs live:** https://malakanir.github.io/pomodoro/
+**Situs live:** https://pomodoro.malakanir.my.id/
 
 **Demo lokal:** buka `index.html` di browser, atau jalankan server statis apa pun di folder ini.
 
@@ -56,15 +56,16 @@ Tidak ada `package.json` atau instalasi yang diperlukan. `node --test` memakai t
 
 ## Deploy ke GitHub Pages
 
-Semua path bersifat relatif, jadi situs bekerja baik di domain pengguna (`https://<user>.github.io/`) maupun halaman proyek (`https://<user>.github.io/<repo>/`).
+Situs live berjalan di GitHub Pages dengan domain kustom Cloudflare: **https://pomodoro.malakanir.my.id/**.
 
-Folder ini sudah dilengkapi workflow GitHub Actions [`.github/workflows/pages.yml`](.github/workflows/pages.yml) yang otomatis men-deploy situs statis setiap push ke branch `main`.
+Semua path bersifat relatif, jadi situs bekerja baik di domain pengguna (`https://<user>.github.io/`), halaman proyek (`https://<user>.github.io/<repo>/`), maupun domain kustom.
+
+Folder ini sudah dilengkapi workflow GitHub Actions [`.github/workflows/pages.yml`](.github/workflows/pages.yml) yang otomatis men-deploy situs statis setiap push ke branch `main`. Artefak deploy berisi `index.html`, `styles.css`, `app.js`, `timer.js`, `favicon.svg`, `.nojekyll`, folder `fonts/`, dan `CNAME` bila ada.
 
 1. Buat repositori publik di GitHub dan dorong folder ini ke sana (branch `main`).
 2. Buka **Settings → Pages** → **Build and deployment** → pilih **GitHub Actions** sebagai Source.
 3. Workflow **Deploy ke GitHub Pages** akan berjalan otomatis dan situs tersedia di `https://<user>.github.io/<repo>/`.
-
-Jika nanti ingin domain kustom, tambahkan CNAME `domain → <user>.github.io` di DNS lalu isi **Custom domain** di pengaturan Pages yang sama.
+4. Untuk domain kustom: isi file `CNAME` di root repo dengan hostname (saat ini `pomodoro.malakanir.my.id`), tambahkan record DNS `CNAME pomodoro → malakanir.github.io` (di Cloudflare: mode **DNS only**, bukan proxied), lalu masukkan domain yang sama di **Settings → Pages → Custom domain** dan aktifkan **Enforce HTTPS**.
 
 ## Catatan teknis
 
